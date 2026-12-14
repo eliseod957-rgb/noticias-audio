@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "textos/**.txt"
+      - "guiones/**"
       - "scripts/**"
       - ".github/workflows/podcast.yml"
   workflow_dispatch:
