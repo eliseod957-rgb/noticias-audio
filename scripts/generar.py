@@ -507,6 +507,8 @@ def noticias(hoy, existentes, errores):
         mp3 = SITIO / "audio" / f"{fecha}.mp3"
         segmentos = segmentos_noticias(texto)
         fabricar = charla_con_gemini if len({v for v, _ in segmentos}) > 1 else None
+        if fabricar and gemini_tts.disponible():
+            huella = hashlib.sha256((texto + "|gemini-1").encode()).hexdigest()
         if not audio_de(tag, mp3, huella, segmentos, existentes, fabricar):
             errores.append(fecha)
             continue

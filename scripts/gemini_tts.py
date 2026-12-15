@@ -9,11 +9,10 @@ llama vuelve a las voces de edge-tts.
 import base64
 import os
 import re
-import subprocess
-import tempfile
 import time
 from pathlib import Path
 
+import lameenc
 import requests
 
 CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -23,6 +22,7 @@ VOZ_GEMINI_B = os.environ.get("VOZ_GEMINI_B", "Kore")    # ella
 MAX_CARACTERES = int(os.environ.get("GEMINI_TROZO", "2600"))
 PAUSA_ENTRE_PEDIDOS = int(os.environ.get("GEMINI_PAUSA", "35"))
 MAX_PEDIDOS = int(os.environ.get("GEMINI_MAX_PEDIDOS", "9"))
+PREFERIDOS = ["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"]
 BASE = "https://generativelanguage.googleapis.com/v1beta"
 INDICACION = (
     "Leé en voz alta esta charla de un podcast de noticias de Argentina, con acento "
@@ -47,6 +47,12 @@ def _modelos(sesion):
         version = [int(x) for x in re.findall(r"\d+", n)[:2]] or [0]
         return ("flash" not in n, "pro" in n, [-v for v in version])
     nombres.sort(key=orden)
+    # Este modelo acepta la charla de dos voces tal como la mandamos; los más
+    # nuevos piden otro formato (speech_metadata), así que van después.
+    for preferido in reversed(PREFERIDOS):
+        if preferido in nombres:
+            nombres.remove(preferido)
+            nombres.insert(0, preferido)
     if not nombres:
         raise RuntimeError("La API no ofrece ningún modelo de voz (tts)")
     return nombres
@@ -136,11 +142,9 @@ def a_mp3(segmentos, destino: Path, log=print):
         pcm.extend(datos)
         pcm.extend(b"\x00\x00" * int(tasa * 0.35))   # respiro entre trozos
         log(f"  Gemini trozo {i}/{len(trozos)} listo ({modelo})")
-    with tempfile.NamedTemporaryFile(suffix=".pcm", delete=False) as f:
-        f.write(pcm)
-        crudo = f.name
-    try:
-        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(tasa),
-                        "-ac", "1", "-i", crudo, "-b:a", "64k", str(destino)], check=True)
-    finally:
-        os.unlink(crudo)
+    codificador = lameenc.Encoder()
+    codificador.set_bit_rate(64)
+    codificador.set_in_sample_rate(tasa)
+    codificador.set_channels(1)
+    codificador.set_quality(2)
+    destino.write_bytes(bytes(codificador.encode(bytes(pcm))) + bytes(codificador.flush()))
