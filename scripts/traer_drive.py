@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 import requests
 
-CARPETA = os.environ.get("CARPETA_DRIVE", "").strip()
+CARPETA = os.environ.get("CARPETA_DRIVE", "").strip() or "1DKB4N9F1kIcvZIjfPetpqjQZ338jtDfE"
 DIAS_ATRAS = int(os.environ.get("DIAS_ATRAS", "2"))
 TEXTOS = Path(__file__).resolve().parent.parent / "textos"
 AGENTE = {"User-Agent": "Mozilla/5.0 (podcast de noticias)"}
