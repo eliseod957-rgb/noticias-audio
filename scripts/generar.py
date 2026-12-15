@@ -78,6 +78,36 @@ def limpiar(texto: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", texto).strip()
 
 
+def segmentos_noticias(texto: str):
+    """Noticias con dos conductores (líneas "A:" y "B:") van a dos voces.
+
+    Si el texto no tiene líneas de hablante, se lee entero con una sola voz.
+    """
+    lineas = texto.split("\n")
+    if sum(1 for l in lineas if HABLANTE.match(l.strip())) < 4:
+        return [(VOZ, texto)]
+    segmentos, voz = [], None
+    for linea in lineas:
+        l = linea.strip()
+        if not l:
+            voz = None
+            continue
+        m = HABLANTE.match(l)
+        if m:
+            voz = VOZ_A if m.group(1) == "A" else VOZ_B
+            frase = para_la_voz(m.group(2))
+        else:
+            frase = para_la_voz(l)
+        actual = voz or VOZ_B
+        if not frase:
+            continue
+        if segmentos and segmentos[-1][0] == actual and len(segmentos[-1][1]) + len(frase) < 2400:
+            segmentos[-1][1] += "\n\n" + frase
+        else:
+            segmentos.append([actual, frase])
+    return [tuple(x) for x in segmentos]
+
+
 # ---------- guiones de inversiones ----------
 
 SEPARADOR = re.compile(r"^\s*[-=_*]{5,}\s*$")
@@ -458,10 +488,11 @@ def noticias(hoy, existentes, errores):
         vigentes.add(tag)
         huella = hashlib.sha256(texto.encode()).hexdigest()
         mp3 = SITIO / "audio" / f"{fecha}.mp3"
-        if not audio_de(tag, mp3, huella, [(VOZ, texto)], existentes):
+        if not audio_de(tag, mp3, huella, segmentos_noticias(texto), existentes):
             errores.append(fecha)
             continue
         primer = next((p for p in texto.split("\n\n") if len(p) > 60), texto)
+        primer = HABLANTE.sub(r"\2", primer.strip())
         episodios.append(episodio(
             mp3, titulo_del_dia(dia), primer, f"noticias-{fecha}-{huella[:8]}",
             dt.datetime.combine(dia, dt.time(6, 0), ZONA)))
