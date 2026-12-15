@@ -377,8 +377,12 @@ def subir(tag: str, mp3: Path, huella: str, previa):
 
 
 def bajar(release, destino: Path) -> bool:
-    for asset in release.get("assets", []):
-        if asset["name"] == destino.name:
+    assets = release.get("assets", [])
+    # Si cambió el nombre del archivo (y no el texto), sirve el MP3 que ya está.
+    candidatos = [a for a in assets if a["name"] == destino.name] or \
+        [a for a in assets if a["name"].endswith(".mp3")][:1]
+    for asset in candidatos:
+        if True:
             r = S.get(asset["url"], headers={"Accept": "application/octet-stream"}, stream=True)
             r.raise_for_status()
             with open(destino, "wb") as f:
@@ -504,11 +508,12 @@ def noticias(hoy, existentes, errores):
         tag = f"audio-{fecha}"
         vigentes.add(tag)
         huella = hashlib.sha256(texto.encode()).hexdigest()
-        mp3 = SITIO / "audio" / f"{fecha}.mp3"
         segmentos = segmentos_noticias(texto)
         fabricar = charla_con_gemini if len({v for v, _ in segmentos}) > 1 else None
         if fabricar and gemini_tts.disponible():
             huella = hashlib.sha256((texto + "|gemini-1").encode()).hexdigest()
+        # El nombre lleva la huella: si el texto cambia, la app ve un archivo nuevo.
+        mp3 = SITIO / "audio" / f"{fecha}-{huella[:8]}.mp3"
         if not audio_de(tag, mp3, huella, segmentos, existentes, fabricar):
             errores.append(fecha)
             continue
