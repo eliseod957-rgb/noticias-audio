@@ -60,6 +60,7 @@ jobs:
         run: python scripts/generar.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0'

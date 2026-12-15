@@ -27,6 +27,9 @@ from xml.sax.saxutils import escape
 
 import edge_tts
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gemini_tts  # noqa: E402
 from mutagen.mp3 import MP3
 
 VOZ = os.environ.get("VOZ", "es-AR-ElenaNeural")          # noticias y voz B
@@ -106,6 +109,20 @@ def segmentos_noticias(texto: str):
         else:
             segmentos.append([actual, frase])
     return [tuple(x) for x in segmentos]
+
+
+def charla_con_gemini(segmentos, destino: Path):
+    """Charla de noticias con voces de Gemini; si no se puede, con edge-tts."""
+    if gemini_tts.disponible():
+        quien = {VOZ_A: "A", VOZ_B: "B"}
+        try:
+            gemini_tts.a_mp3([(quien.get(v, "B"), t) for v, t in segmentos], destino, log)
+            log("  audio hecho con voces de Gemini")
+            return
+        except Exception as e:  # noqa: BLE001
+            log(f"::warning::Voces de Gemini no disponibles hoy ({e}); uso las de siempre")
+            destino.unlink(missing_ok=True)
+    a_mp3(segmentos, destino)
 
 
 # ---------- guiones de inversiones ----------
@@ -371,7 +388,7 @@ def bajar(release, destino: Path) -> bool:
     return False
 
 
-def audio_de(tag: str, mp3: Path, huella: str, segmentos, existentes) -> bool:
+def audio_de(tag: str, mp3: Path, huella: str, segmentos, existentes, fabricar=None) -> bool:
     """Reutiliza el MP3 guardado si el texto no cambió; si no, lo genera."""
     previa = existentes.get(tag)
     if previa and huella in (previa.get("body") or "") and bajar(previa, mp3):
@@ -379,7 +396,7 @@ def audio_de(tag: str, mp3: Path, huella: str, segmentos, existentes) -> bool:
         return True
     log(f"{tag}: generando audio")
     try:
-        a_mp3(segmentos, mp3)
+        (fabricar or a_mp3)(segmentos, mp3)
     except Exception as e:  # noqa: BLE001
         log(f"{tag}: ERROR al generar el audio: {e!r}")
         mp3.unlink(missing_ok=True)
@@ -488,7 +505,9 @@ def noticias(hoy, existentes, errores):
         vigentes.add(tag)
         huella = hashlib.sha256(texto.encode()).hexdigest()
         mp3 = SITIO / "audio" / f"{fecha}.mp3"
-        if not audio_de(tag, mp3, huella, segmentos_noticias(texto), existentes):
+        segmentos = segmentos_noticias(texto)
+        fabricar = charla_con_gemini if len({v for v, _ in segmentos}) > 1 else None
+        if not audio_de(tag, mp3, huella, segmentos, existentes, fabricar):
             errores.append(fecha)
             continue
         primer = next((p for p in texto.split("\n\n") if len(p) > 60), texto)
