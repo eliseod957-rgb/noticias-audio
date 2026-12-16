@@ -146,9 +146,19 @@ def subir_asset(release, nombre, datos: bytes, tipo):
 
 
 def bajar_asset(asset) -> bytes:
-    r = S.get(asset["url"], headers={"Accept": "application/octet-stream"}, timeout=300)
-    r.raise_for_status()
-    return r.content
+    for intento in range(4):
+        try:
+            r = S.get(asset["url"], headers={"Accept": "application/octet-stream"},
+                      stream=True, timeout=(30, 120))
+            r.raise_for_status()
+            datos = bytearray()
+            for b in r.iter_content(1 << 16):
+                datos.extend(b)
+            return bytes(datos)
+        except requests.RequestException as e:
+            log(f"  no pude bajar {asset['name']} ({e.__class__.__name__}), reintento")
+            time.sleep(10 * (intento + 1))
+    raise RuntimeError(f"No pude bajar {asset['name']}")
 
 
 def asset(release, nombre):
@@ -1203,7 +1213,9 @@ def prueba(url):
     todas = releases()
     _, config = leer_config(todas)
     oyente = config.get("oyente") or OYENTE_GENERICO
-    rel, estado = nuevo_trabajo(fuente, prueba=True)
+    clave = clave_de(url)
+    previo = [(r, e) for r, e in trabajos(todas) if e["clave"] == clave and e["fase"] != "publicado"]
+    rel, estado = previo[0] if previo else nuevo_trabajo(fuente, prueba=True)
     avanzar(rel, estado, oyente, {})
     agotados = set()
     hacer_audio(rel, estado, agotados)
