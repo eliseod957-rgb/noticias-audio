@@ -85,8 +85,11 @@ CARACTERES_POR_SEGUNDO = 19.5    # medido con las noticias (18 mil caracteres en
 TRAMO_TEXTO = 3000               # "páginas" para textos sin páginas
 HORA_PUBLICACION = dt.time(6, 30)
 
-OYENTE_GENERICO = ("Escucha una persona que investiga en ciencias sociales y comunicación y "
-                   "quiere entender la obra a fondo para usarla en su trabajo.")
+# Carpeta de Drive "Lecturas para el podcast" (compartida para ver con el enlace, como la de noticias).
+CARPETA_LECTURAS = "1LjJGpOjFV4vK_L2amldzzTTmjA-oGuO3"
+OYENTE_GENERICO = ("Escucha alguien que investiga en comunicación y educación: cómo los jóvenes "
+                   "consumen noticias, educomunicación y alfabetización mediática. Quiere entender "
+                   "la obra a fondo para usarla en su tesis.")
 
 S = requests.Session()
 REPO = API = ""
@@ -181,7 +184,8 @@ def avisar_al_podcast():
 # ---------------------------------------------------------------- configuración
 
 def leer_config(todas):
-    rel = next((r for r in todas if r["tag_name"] == TAG_CONFIG and r["draft"]), None)
+    rel = next((r for r in todas if r["draft"] and datos_del_cuerpo(r["body"], "config") is not None),
+               None)
     datos = datos_del_cuerpo(rel["body"], "config") if rel else None
     return rel, datos or {}
 
@@ -1116,7 +1120,7 @@ def publicados(todas):
 def trabajos(todas):
     lista = []
     for r in todas:
-        if r["draft"] and r["tag_name"].startswith(PREF_TRABAJO):
+        if r["draft"]:   # los borradores aparecen como "untagged-...": se reconocen por el cuerpo
             estado = datos_del_cuerpo(r["body"], "estado")
             if estado:
                 lista.append((r, estado))
@@ -1128,7 +1132,7 @@ def trabajar():
     todas = releases()
     _, config = leer_config(todas)
     oyente = config.get("oyente") or OYENTE_GENERICO
-    carpeta = os.environ.get("CARPETA", "").strip() or config.get("carpeta_drive")
+    carpeta = os.environ.get("CARPETA", "").strip() or config.get("carpeta_drive") or CARPETA_LECTURAS
     lista = trabajos(todas)
 
     # 1. Archivos nuevos de la carpeta.
@@ -1236,10 +1240,10 @@ def borrar(tag):
         pass
     if tag.startswith(PREF_PUBLICADO):
         clave = tag.rsplit("-", 1)[-1]
-        for r in releases():
-            if r["tag_name"] == f"{PREF_TRABAJO}{clave}":
+        for r, e in trabajos(releases()):
+            if e["clave"] == clave:
                 gh("DELETE", f"/releases/{r['id']}")
-                log(f"Borrado también el trabajo {r['tag_name']}")
+                log(f"Borrado también el trabajo de {clave}")
         avisar_al_podcast()
 
 
