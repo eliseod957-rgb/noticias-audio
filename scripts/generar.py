@@ -1,11 +1,10 @@
 """Convierte los textos del repo en MP3 y arma el feed del podcast.
 
-Hay dos clases de episodio, en el mismo feed:
+Noticias: textos/AAAA-MM-DD.txt (charla A:/B: con voces de Gemini). Solo queda el
+episodio más reciente; los de días anteriores se borran.
 
-- Noticias: textos/AAAA-MM-DD.txt (charla A:/B: con voces de Gemini). Solo queda el
-  episodio más reciente; los de días anteriores se borran.
-- Inversiones: guiones/AAAA-MM-DD-podcast-NN.md, guiones de dos voces (A y B)
-  del analista de inversiones, leídos con dos voces argentinas.
+Los guiones de inversiones (guiones/) van en otro podcast, "Inversiones con mi
+analista", que arma scripts/inversiones.py con las funciones de este archivo.
 
 Corre dentro de GitHub Actions. Los MP3 se guardan como borradores de release
 (no ocupan lugar en el repositorio ni mandan avisos), y en cada corrida se
@@ -42,8 +41,7 @@ NOTICIAS_A_CONSERVAR = int(os.environ.get("NOTICIAS_A_CONSERVAR", "1"))
 GUIONES_A_CONSERVAR = int(os.environ.get("GUIONES_A_CONSERVAR", "15"))
 SIMULTANEOS = int(os.environ.get("SIMULTANEOS", "4"))
 TITULO = "Noticias de la mañana"
-DESCRIPCION = ("Resumen diario de noticias: Azul, el país, el mundo, economía y lo que te interesa. "
-               "Y episodios de inversiones para la caminata.")
+DESCRIPCION = "Resumen diario de noticias: Azul, el país, el mundo, economía y lo que te interesa."
 AUTOR = "Claude"
 ZONA = dt.timezone(dt.timedelta(hours=-3))  # Argentina
 
@@ -162,7 +160,8 @@ def para_la_voz(t: str) -> str:
 def es_titulo_de_seccion(l: str) -> bool:
     l = re.sub(r"\s*\([^)]*\)\s*$", "", l)   # "(30 segundos)" no cuenta
     letras = [c for c in l if c.isalpha()]
-    return len(letras) >= 4 and all(c.isupper() for c in letras)
+    # Casi todo en mayúsculas cuenta: "CUENTA COMITENTE, ALyC Y COSTOS".
+    return len(letras) >= 4 and sum(c.isupper() for c in letras) >= 0.9 * len(letras)
 
 
 def forma_en_el_cuerpo(palabra: str, cuerpo: str):
@@ -574,7 +573,8 @@ def main():
 
     errores = []
     ep_noticias, vig_noticias = noticias(hoy, existentes, errores)
-    ep_guiones, vig_guiones = guiones(existentes, errores) if GUIONES.exists() else ([], set())
+    # Los guiones de inversiones van en su propio feed (scripts/inversiones.py).
+    ep_guiones, vig_guiones = [], set()
     episodios = sorted(ep_noticias + ep_guiones, key=lambda e: e["pub"], reverse=True)
 
     # Borrar los audios que ya no van en el feed.

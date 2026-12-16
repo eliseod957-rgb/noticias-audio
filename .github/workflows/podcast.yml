@@ -5,6 +5,7 @@ on:
     paths:
       - "textos/**.txt"
       - "guiones/**"
+      - "inversiones/**"
       - "scripts/**"
       - ".github/workflows/podcast.yml"
   workflow_dispatch:
@@ -27,7 +28,7 @@ jobs:
   audio:
     runs-on: ubuntu-latest
     outputs:
-      publicar: ${{ (github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0') && 'si' || 'no' }}
+      publicar: ${{ (github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0' || steps.inv.outputs.pendientes != '0') && 'si' || 'no' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +47,13 @@ jobs:
         env:
           CARPETA_DRIVE: ${{ vars.CARPETA_DRIVE }}
 
+      - name: Ver si hoy toca un episodio de inversiones sin audio
+        id: inv
+        run: python scripts/inversiones.py --pendientes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
       - name: Guardar el texto en el repositorio
         if: steps.drive.outputs.nuevos != '0'
         run: |
@@ -56,14 +64,21 @@ jobs:
           git push
 
       - name: Generar audios y feed
-        if: github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0'
+        if: github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0' || steps.inv.outputs.pendientes != '0'
         run: python scripts/generar.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
+      - name: Podcast de inversiones (guiones del analista)
+        if: github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0' || steps.inv.outputs.pendientes != '0'
+        run: python scripts/inversiones.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0'
+        if: github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0' || steps.inv.outputs.pendientes != '0'
         with:
           path: _site
 
