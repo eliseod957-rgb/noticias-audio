@@ -514,7 +514,7 @@ FORMA_PLAN = """{
 }"""
 
 
-def pedir_plan(material, oyente, prueba, pedido=""):
+def pedir_plan(material, oyente, prueba, pedido="", nombre=""):
     if material is None:
         intro = ("No tenés el texto de la obra: armá el plan con lo que se sabe y está publicado "
                  "sobre ella (buscá en la web). En \"desde\" y \"hasta\" poné 0.")
@@ -536,6 +536,12 @@ conductores charlan a fondo sobre un libro. {oyente}
 
 {intro}
 {('Indicaciones de quien eligió la obra: ' + pedido) if pedido else ''}
+{('El archivo se llama: "' + nombre + '".') if nombre else ''}
+
+Importante: si el PDF trae varios textos (un número de revista, una compilación, actas) y el \
+nombre del archivo señala uno de ellos, la obra es SOLO ese texto: ubicá sus páginas y armá el \
+plan únicamente sobre él (título, autores y año de ese texto, no de la revista). Si el nombre no \
+señala ninguno en particular, tomá la obra completa.
 
 Tarea: armá el plan de episodios.
 1. Identificá el título, el autor o la autora y el año, tal como aparecen.
@@ -648,6 +654,9 @@ cómo se ubica la obra en su campo.
 hallazgos le sirven a quien escucha para su investigación y para pensar la educomunicación. Si \
 algo no sirve o sirve poco, decilo con honestidad.
 6. Cierre: tres ideas para llevarse {cierre}.
+
+Idioma: si la obra está en otro idioma, la charla es igual en castellano y las citas se dicen \
+traducidas, aclarando que es una traducción.
 
 Citas: {citas} Las citas textuales, solo muy breves (una frase) y con su página o capítulo; todo \
 lo demás, con tus palabras.
@@ -954,7 +963,8 @@ def avanzar(rel, estado, oyente, material_cache):
     if estado["fase"] in ("en_cola", "plan"):
         log(f"[{clave}] armando el plan")
         mat = material()
-        plan = pedir_plan(mat, oyente, prueba, estado.get("pedido", ""))
+        nombre = "" if estado["fuente"]["tipo"] == "url" else estado["fuente"].get("nombre", "")
+        plan = pedir_plan(mat, oyente, prueba, estado.get("pedido", ""), nombre)
         estado["plan"] = {k: plan.get(k) for k in ("titulo", "autor", "anio", "resumen")}
         estado["plan"]["partes"] = plan["partes"]
         estado["sin_texto"] = mat is None
@@ -1226,6 +1236,20 @@ def prueba(url):
     avisar_al_podcast()
 
 
+def rehacer(clave):
+    """Vuelve a armar un libro desde cero (plan, guiones y audio)."""
+    for rel, estado in trabajos(releases()):
+        if estado["clave"] != clave:
+            continue
+        for a in list(rel.get("assets", [])):
+            gh("DELETE", f"/releases/assets/{a['id']}")
+        rel["assets"] = []
+        nuevo = {k: estado[k] for k in ("version", "clave", "fuente", "prueba", "visto")}
+        nuevo.update({"fase": "en_cola", "errores": []})
+        guardar(rel, nuevo)
+        log(f"[{clave}] vuelve a la cola para rehacerse")
+
+
 def borrar(tag):
     for r in releases():
         if r["tag_name"] == tag:
@@ -1353,6 +1377,9 @@ def main():
         configurar()
     elif "--prueba" in args:
         prueba(args[args.index("--prueba") + 1])
+    elif "--rehacer" in args:
+        rehacer(args[args.index("--rehacer") + 1])
+        trabajar()
     elif "--borrar" in args:
         borrar(args[args.index("--borrar") + 1])
     else:

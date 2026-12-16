@@ -6,10 +6,10 @@ on:
       accion:
         description: "Qué hacer"
         type: choice
-        options: [trabajar, prueba, borrar, configurar]
+        options: [trabajar, rehacer, prueba, borrar, configurar]
         default: trabajar
       dato:
-        description: "Para prueba: dirección del texto. Para borrar: etiqueta del episodio."
+        description: "Para prueba: dirección del texto. Para borrar: etiqueta del episodio. Para rehacer: clave del libro."
         required: false
       carpeta:
         description: "Para configurar: enlace o id de la carpeta de Drive"
@@ -62,6 +62,7 @@ jobs:
           case "$ACCION" in
             prueba) python scripts/lecturas.py --prueba "$DATO" ;;
             borrar) python scripts/lecturas.py --borrar "$DATO" ;;
+            rehacer) python scripts/lecturas.py --rehacer "$DATO" ;;
             configurar) python scripts/lecturas.py --configurar ;;
             *) python scripts/lecturas.py --trabajar ;;
           esac
