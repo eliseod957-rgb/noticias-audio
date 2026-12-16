@@ -9,10 +9,10 @@ on:
       - ".github/workflows/podcast.yml"
   workflow_dispatch:
   schedule:
-    # 6:07, 6:22 y 6:47 de Argentina: la rutina deja el texto en Drive cerca de las 5:55.
-    - cron: "7 9 * * *"
-    - cron: "22 9 * * *"
-    - cron: "47 9 * * *"
+    # Cada 5 minutos entre las 6:00 y las 6:55 de Argentina: la rutina deja el texto
+    # en Drive cerca de las 5:55 y GitHub a veces arranca los programados con demora.
+    # Las corridas sin texto nuevo terminan en segundos y no publican nada.
+    - cron: "*/5 9 * * *"
 
 permissions:
   contents: write
