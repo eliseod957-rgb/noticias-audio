@@ -211,6 +211,7 @@ def main(hoy):
         pub = dt.datetime.combine(fecha, dt.time(6, 0), g.ZONA) + dt.timedelta(minutes=numero or 0)
         ep = g.episodio(mp3, etiqueta, resumen, f"{tag}-{huella[:8]}", pub)
         ep["numero"] = numero
+        ep["url"] = f"{base}audio/{mp3.name}"   # episodio() arma la dirección del feed de noticias
         episodios.append(ep)
     episodios.sort(key=lambda e: e["pub"], reverse=True)
 
