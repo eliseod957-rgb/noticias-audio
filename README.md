@@ -18,7 +18,7 @@ Feed para suscribirse: `https://eliseod957-rgb.github.io/noticias-audio/feed.xml
 
 ## Detalles
 
-- Los MP3 se guardan como borradores de release (no ocupan lugar en el repositorio ni mandan avisos) y se conservan los últimos 14 días.
+- Los MP3 se guardan como borradores de release (no ocupan lugar en el repositorio ni mandan avisos) y de noticias queda solo el episodio más reciente: los de días anteriores se borran solos.
 - Si se vuelve a subir el texto de un día con cambios, el audio de ese día se rehace.
 - Para rehacer todo a mano: pestaña **Actions** > **Podcast de noticias** > **Run workflow**.
 - La voz y la velocidad se cambian con las variables `VOZ` y `VELOCIDAD` en `scripts/generar.py`.

@@ -2,7 +2,8 @@
 
 Hay dos clases de episodio, en el mismo feed:
 
-- Noticias: textos/AAAA-MM-DD.txt, leído con una sola voz.
+- Noticias: textos/AAAA-MM-DD.txt (charla A:/B: con voces de Gemini). Solo queda el
+  episodio más reciente; los de días anteriores se borran.
 - Inversiones: guiones/AAAA-MM-DD-podcast-NN.md, guiones de dos voces (A y B)
   del analista de inversiones, leídos con dos voces argentinas.
 
@@ -36,7 +37,8 @@ VOZ = os.environ.get("VOZ", "es-AR-ElenaNeural")          # noticias y voz B
 VOZ_A = os.environ.get("VOZ_A", "es-AR-TomasNeural")      # voz A de los guiones
 VOZ_B = os.environ.get("VOZ_B", VOZ)
 VELOCIDAD = os.environ.get("VELOCIDAD", "+0%")
-DIAS_A_CONSERVAR = int(os.environ.get("DIAS_A_CONSERVAR", "14"))
+# Solo el episodio de noticias más reciente: los de días anteriores se borran.
+NOTICIAS_A_CONSERVAR = int(os.environ.get("NOTICIAS_A_CONSERVAR", "1"))
 GUIONES_A_CONSERVAR = int(os.environ.get("GUIONES_A_CONSERVAR", "15"))
 SIMULTANEOS = int(os.environ.get("SIMULTANEOS", "4"))
 TITULO = "Noticias de la mañana"
@@ -492,14 +494,15 @@ def episodio(mp3: Path, titulo: str, resumen: str, guid: str, pub: dt.datetime):
 # ---------- principal ----------
 
 def noticias(hoy, existentes, errores):
-    limite = hoy - dt.timedelta(days=DIAS_A_CONSERVAR - 1)
     episodios, vigentes = [], set()
     for archivo in sorted(TEXTOS.glob("*.txt"), reverse=True):
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", archivo.stem):
             continue
+        if len(episodios) >= NOTICIAS_A_CONSERVAR:
+            break
         fecha = archivo.stem
         dia = dt.date.fromisoformat(fecha)
-        if dia < limite:
+        if dia > hoy:
             continue
         texto = limpiar(archivo.read_text(encoding="utf-8"))
         if not texto:
