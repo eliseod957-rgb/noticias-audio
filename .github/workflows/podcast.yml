@@ -77,6 +77,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
+      - name: Feed de Lecturas (libros ya publicados)
+        if: github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0' || steps.inv.outputs.pendientes != '0'
+        run: python scripts/lecturas.py --feed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'schedule' || steps.drive.outputs.nuevos != '0' || steps.inv.outputs.pendientes != '0'
         with:

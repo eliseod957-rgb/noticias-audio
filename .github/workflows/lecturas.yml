@@ -1,0 +1,67 @@
+name: Podcast Lecturas
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "Qué hacer"
+        type: choice
+        options: [trabajar, prueba, borrar, configurar]
+        default: trabajar
+      dato:
+        description: "Para prueba: dirección del texto. Para borrar: etiqueta del episodio."
+        required: false
+      carpeta:
+        description: "Para configurar: enlace o id de la carpeta de Drive"
+        required: false
+      oyente:
+        description: "Para configurar: quién escucha y para qué lee"
+        required: false
+  schedule:
+    # Todos los días: revisar la carpeta, escribir guiones y hacer audio con la cuota
+    # gratis del día (la cuota se renueva a las 8 UTC). 9:17 y 17:17 de Argentina.
+    - cron: "17 12 * * *"
+    - cron: "17 20 * * *"
+    # Sábados 7:07 de Argentina: publicar el libro que esté listo.
+    - cron: "7 10 * * 6"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: lecturas
+  cancel-in-progress: false
+
+jobs:
+  lecturas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          if [ "${{ inputs.accion }}" = "prueba" ]; then pip install "fpdf2>=2.7"; fi
+
+      - name: Lecturas
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ACCION: ${{ inputs.accion || 'trabajar' }}
+          DATO: ${{ inputs.dato }}
+          CARPETA: ${{ inputs.carpeta }}
+          OYENTE: ${{ inputs.oyente }}
+        run: |
+          case "$ACCION" in
+            prueba) python scripts/lecturas.py --prueba "$DATO" ;;
+            borrar) python scripts/lecturas.py --borrar "$DATO" ;;
+            configurar) python scripts/lecturas.py --configurar ;;
+            *) python scripts/lecturas.py --trabajar ;;
+          esac
