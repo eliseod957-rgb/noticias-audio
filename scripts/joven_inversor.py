@@ -23,8 +23,8 @@ HORAS_ATRAS = int(os.environ.get("HORAS_ATRAS", "36"))
 MAX_VIDEOS = int(os.environ.get("MAX_VIDEOS", "4"))
 CLAVE = os.environ.get("GEMINI_API_KEY", "").strip()
 BASE = "https://generativelanguage.googleapis.com/v1beta"
-PREFERIDOS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3-flash-preview",
-              "gemini-3.1-flash-lite-preview"]
+PREFERIDOS = ["gemini-3-flash-preview", "gemini-3.1-flash-lite-preview",
+              "gemini-2.5-flash", "gemini-2.5-flash-lite"]
 SALIDA = Path(__file__).resolve().parent.parent / "fuentes" / "joven-inversor.md"
 ZONA = dt.timezone(dt.timedelta(hours=-3))
 NS = {"a": "http://www.w3.org/2005/Atom", "m": "http://search.yahoo.com/mrss/",
@@ -52,6 +52,8 @@ def videos():
             "titulo": e.findtext("a:title", "", NS).strip(),
             "fecha": dt.datetime.fromisoformat(e.findtext("a:published", "", NS)),
             "descripcion": (e.findtext("m:group/m:description", "", NS) or "").strip(),
+            "corto": "/shorts/" in (e.find("a:link", NS).get("href", "")
+                                    if e.find("a:link", NS) is not None else ""),
         })
     return lista
 
@@ -74,7 +76,7 @@ def resumir(s, lista_modelos, video_id):
         "generationConfig": {"mediaResolution": "MEDIA_RESOLUTION_LOW", "temperature": 0.2},
     }
     ultimo = ""
-    for modelo in lista_modelos[:4]:
+    for modelo in lista_modelos[:3]:
         for intento in range(2):
             r = s.post(f"{BASE}/models/{modelo}:generateContent", json=cuerpo, timeout=300)
             if r.status_code == 429 and intento == 0:
@@ -108,7 +110,8 @@ def main():
         return
     log(f"Videos en el feed: {len(todos)}")
     nuevos = [v for v in todos if ahora - v["fecha"] <= dt.timedelta(hours=HORAS_ATRAS)]
-    nuevos = nuevos[:MAX_VIDEOS]
+    # Primero los videos largos; los cortos suelen ser recortes de esos.
+    nuevos = sorted(nuevos, key=lambda v: v["corto"])[:MAX_VIDEOS]
     if not nuevos:
         lineas.append(f"No publicó videos nuevos en las últimas {HORAS_ATRAS} horas.")
         ultimo = todos[0] if todos else None
@@ -135,8 +138,9 @@ def main():
             log(f"::warning::No pude listar los modelos de Gemini: {e}")
     for i, v in enumerate(nuevos):
         log(f"Video {v['id']}: {v['titulo']}")
+        tipo = "video corto" if v["corto"] else "video"
         lineas += [f"## {v['titulo']}",
-                   f"Publicado: {v['fecha'].astimezone(ZONA):%d/%m %H:%M}", ""]
+                   f"Publicado: {v['fecha'].astimezone(ZONA):%d/%m %H:%M} ({tipo})", ""]
         if lista_modelos:
             if i:
                 time.sleep(20)
