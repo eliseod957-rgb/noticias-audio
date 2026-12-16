@@ -1058,10 +1058,7 @@ def slug(texto, largo=40):
 def publicar(rel, estado, fecha: dt.date):
     plan = estado["plan"]
     n = len(estado["partes"])
-    prueba = estado.get("prueba")
     titulo = plan.get("titulo") or estado["fuente"].get("nombre") or "Lectura"
-    if prueba:
-        titulo = f"Prueba: {titulo}"
     tag = f"{PREF_PUBLICADO}{fecha:%Y%m%d}-{estado['clave']}"
     episodios = []
     archivos = []
