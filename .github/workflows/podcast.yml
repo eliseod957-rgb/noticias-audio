@@ -41,7 +41,7 @@ jobs:
       - name: Instalar edge-tts
         run: pip install -r requirements.txt
 
-      - name: Traer el texto del día desde Drive
+      - name: Traer de Drive el texto del día y los guiones de inversiones
         id: drive
         run: python scripts/traer_drive.py
         env:
@@ -59,8 +59,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add textos/
-          git commit -m "Texto del día traído de Drive"
+          git add textos/ guiones/
+          git commit -m "Texto del día o guiones traídos de Drive"
           git push
 
       - name: Generar audios y feed
