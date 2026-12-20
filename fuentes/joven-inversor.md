@@ -1,29 +1,38 @@
 # Joven Inversor: lo último que publicó
-Actualizado: 2026-12-19 05:11 (hora de Argentina)
+Actualizado: 2026-12-20 05:12 (hora de Argentina)
 Canal de YouTube: Joven Inversor (Agustín Natoli)
 
-## 🔥Se PROMULGÓ la REFORMA de la CARTA ORGANICA del BCRA👆🏼CLICK ACÁ para ver el VIDEO COMPLETO
-Publicado: 17/12 20:42 (video corto)
+## Sigo comprando Bitcoin? Q&A
+Publicado: 19/12 14:48 (video)
 
 Lo que dice (resumen del video hecho por Gemini):
-Acá tenés un resumen de lo que cuenta Joven Inversor en el video:
+Acá tenés un resumen de lo que cuenta el Joven Inversor en su video de preguntas y respuestas:
 
-* El Gobierno promulgó la reforma de la Carta Orgánica del Banco Central.
-* La reforma frena la emisión descontrolada y establece como misión fundamental preservar el valor de la moneda.
-* Se exigirán auditorías externas con rotación obligatoria y el aval del Senado para nombrar o desplazar autoridades.
-* Ya no se podrá emitir de forma descontrolada para financiar el déficit.
-* Agustín opina que es una noticia "muy pero muy importante" y "súper positiva" porque el cambio queda para los gobiernos futuros.
+* **Liquidez y staking:** Agustín cuenta que mantiene su liquidez en la plataforma **Nexo** haciendo staking de **USDT**. Opina que todo portafolio a largo plazo debe tener un porcentaje en liquidez para aprovechar oportunidades cuando los activos caen, como pasó en la crisis del 2001 en Argentina o con las bajas recientes de Bitcoin.
+* **Análisis de NVIDIA:** Sobre **NVIDIA**, opina que es una empresa con una ventaja competitiva tremenda gracias a su giro hacia la inteligencia artificial y la visión de su CEO, Jensen. Dice que hoy cotiza a 9 veces beneficios futuros y cree que la acción podría volver a valer entre **250 y 300 dólares**.
+* **El "colchón financiero":** Recomienda tener ahorrados entre **3 y 4 meses de gastos corrientes** para imprevistos (salud, arreglos, etc.). Para este fondo de emergencia, considera que es válido guardar dólares "bajo el colchón" o en caja de ahorro, ya que el objetivo es la seguridad y disponibilidad inmediata, no la inversión.
+* **Acumulación de Bitcoin:** Confirma que sigue acumulando **Bitcoin**, incluso más que cuando estaba en 87.000 o 88.000 dólares. Su visión es que los fundamentos del activo no cambiaron (siguen siendo 21 millones de unidades) y que la caída de precio de 88k a 42k es solo ruido externo que genera una oportunidad de compra.
+* **Ciclos y Halving:** Niega que se hayan roto los ciclos de Bitcoin. Explica que el próximo **Halving será en mayo de 2028** y que, al reducirse la oferta a la mitad con una demanda constante, el precio tiende a subir. Opina que es una "boludez" pensar que los ciclos terminaron solo porque esta vez el máximo histórico se dio antes del halving por la adopción institucional.
+* **Herramientas de análisis:** Para hacer análisis fundamental, recomienda usar sitios como **Stock Analysis, Koyfin, Finviz y Wallmine**. Para noticias, menciona portales como **Bloomberg, Yahoo Finance y The Economist**, además de promocionar su propio servicio de alertas y noticias por WhatsApp para miembros de su canal.
 
-## 🚨¿QUÉ PASA SI UN BROKER QUIEBRA?👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #economia #finanzas
-Publicado: 17/12 20:42 (video corto)
+Descripción del video:
+Instagram: https://www.instagram.com/joveninversor?igsh=dDEzNHlwZGFzaGlw&utm_source=qr
+Canal WhatsApp: https://whatsapp.com/channel/0029VaxPCGW8vd1QD2VvI02e
 
-Lo que dice (resumen del video hecho por Gemini):
-Acá tenés un resumen de lo que explica Joven Inversor en el video:
+Link registro Bingx: https://bingxdao.com/partner/JovenInversor
+Link registro a Nexo con nivel platino gratis. 11.5% en USDT: https://ref.nexo.com/_00N4ysz
+Promoción Bybit 20USDT gratis: https://partner.bybit.com/b/24030q3
+Pagina WEB Cursos GRATIS: https://www.joveninversor.com/
+CODIGO "metafolio40": https://metamind.la/comprar/metafolio?utm_source=JovenInversor
 
-* Cuenta que un amigo le preguntó qué pasa si quiebra un bróker, viendo que en el mundo cripto muchos exchanges se funden o los hackean.
-* Explica que los brókers operan como ALYCS (Agentes de Liquidación y Compensación), lo que significa que son solo la "puerta" para que vos accedas al mercado.
-* Aclara que si tenés acciones o fondos comunes de inversión, el bróker no tiene esos instrumentos; los activos están en la Caja de Valores.
-* Según su explicación, el bróker solo te muestra el valor de tus activos en la pantalla, pero no es el dueño ni el custodio de esos títulos.
-* Lo que sí tiene el bróker es tu dinero líquido: si tenés, por ejemplo, 100.000 pesos sin invertir, esa plata sí la tiene la empresa porque la transferiste a su cuenta.
-* Opina que es muy importante saber esto si operás en el mercado argentino, ya que al comprar un instrumento, este pasa a la Caja de Valores y el bróker deja de tener tus tenencias.
+CANAL SECUNDARIO: https://www.youtube.com/channel/UCjLw...
+TWITCH:  https://www.twitch.tv/agustinnatoli
+ 
+
+¿Te gusto el video?
+SUSCRIBITE Y DALE A LA CAMPANITA! 
+Un like ayuda mucho a crecer la comunidad.
+Gracias por verme.
+
+DISCLAIMER: El presente video es publicado por Agustin Natoli. El objetivo del presente es compartir a su destinatario información general, y no constituye, de ningún modo, oferta, invitación o recomendación de Agustin Natoli para la compra o venta de los títulos valores y/o de los instrumentos financieros mencionados en él. El presente video no debe ser considerado un prospecto de emisión u oferta pública. Agustin Natoli no asume responsabilidad alguna, explícita o implícita, en cuanto a la veracidad o suficiencia de lo compartido para efectuar la toma de decisión de su inversión. Todas las opiniones o estimaciones vertidas en el presente video constituyen nuestro juicio y pueden ser modificadas sin previo aviso.
 
