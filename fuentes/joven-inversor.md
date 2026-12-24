@@ -1,29 +1,46 @@
 # Joven Inversor: lo último que publicó
-Actualizado: 2026-12-23 05:29 (hora de Argentina)
+Actualizado: 2026-12-24 05:31 (hora de Argentina)
 Canal de YouTube: Joven Inversor (Agustín Natoli)
+
+## 🚨QUIEBRA “EFECTIVO SI”👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #inversiones #finanzas
+Publicado: 23/12 20:47 (video corto)
+
+Lo que dice (resumen del video hecho por Gemini):
+¡Claro! Acá tenés el resumen de lo que cuenta Joven Inversor en el video:
+
+* Compañía Financiera S.A., que es la dueña de "Efectivo Sí" y pertenece al Grupo Galeno, está en una situación complicada.
+* La empresa le informó a la Comisión Nacional de Valores que tuvo pérdidas por más de 30.400.000.000 de pesos.
+* Además, reconoció que tiene un patrimonio negativo de 9.700.000.000 de pesos.
+* Admitió que no cumple con el capital mínimo que se exige para poder operar como agente de bolsa.
+* Por este motivo, la compañía va a suspender su actividad hasta que logre regularizar su situación, y por ahora no hay una fecha definida para que eso pase.
+
+## 🔥BENEFICIOS de PAGOS para el VERANO👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #economia #finanzas
+Publicado: 23/12 20:45 (video corto)
+
+(No se pudo resumir el video; queda la descripción.)
 
 ## 🚨CUIDADO CON ESTO ANTES de INVERTIR👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #mercadofinanceiro
 Publicado: 22/12 18:47 (video corto)
 
 Lo que dice (resumen del video hecho por Gemini):
-Acá tenés un resumen de lo que explica Joven Inversor en el video:
+Acá tenés un resumen de lo que dice el Joven Inversor en el video:
 
-* **Recomendación principal:** No hay que invertir dinero que se vaya a necesitar en el corto plazo en activos de **renta variable**.
-* **Opinión general:** El youtuber considera que, en general, no es aconsejable invertir plata que se necesite pronto en ningún tipo de instrumento.
-* **Excepción de inversión:** Menciona que existen instrumentos con cierta liquidez donde se puede invertir a corto plazo en **renta fija** (por ejemplo, si tenés un gasto de acá a 6 meses) para asegurar una rentabilidad mínima hasta usar el dinero.
-* **Crítica a un error común:** Opina que mucha gente comete un "error tremendo" al meter plata que va a necesitar pronto en renta variable.
-* **Máxima del mercado:** Cita como una verdad fundamental que **"la paciencia paga"**.
-* **Advertencia sobre el riesgo:** Explica que si necesitás el dinero en el corto plazo, probablemente te vaya mal porque vas a verte obligado a vender a un precio que no querés solo por la necesidad de cubrir ese gasto.
+* Recomienda no invertir en activos de **renta variable** aquel dinero que se vaya a necesitar en el corto plazo.
+* En general, su opinión es que no es aconsejable invertir en ningún instrumento si se va a precisar la plata pronto.
+* Menciona que, si por ejemplo tenés un gasto en **seis meses**, podés optar por una inversión de corto plazo en **renta fija** para asegurar algo de renta hasta ese momento.
+* Opina que invertir dinero necesario para el corto plazo en renta variable es un "error tremendo".
+* Cita una de las máximas del mercado: "**la paciencia paga**".
+* Advierte que, si necesitás la guita rápido, es probable que te vaya mal porque vas a tener que vender a un precio que no querés solo por la necesidad de cubrir ese gasto.
 
 ## 🔥DIFERENCIA IMPORTANTE a la HORA de INVERTIR👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #inversiones
 Publicado: 22/12 18:45 (video corto)
 
 Lo que dice (resumen del video hecho por Gemini):
-¡Claro! Acá tenés un resumen de lo que dice Agustín Natoli (Joven Inversor) en el video, usando un tono rioplatense:
+¡Claro! Acá tenés un resumen de lo que dice Agustín Natoli (Joven Inversor) en el video:
 
-* Agustín Natoli plantea la diferencia entre una persona que no está dispuesta a perder la plata que invirtió y otra que sí lo está, aunque lógicamente no quiera perderla.
-* Opina que la diferencia clave es que, para quien no está dispuesto, perder ese dinero le cambia drásticamente sus condiciones de vida.
-* Menciona ejemplos de estas consecuencias, como tener que cancelar un viaje familiar programado o perder la totalidad de los ahorros.
-* Cuenta que en sus 10 años de experiencia escuchó casos que define como "catastróficos", donde la gente perdió dinero que necesitaba para medicación importante, ya sea propia o de un familiar.
-* Concluye que este tipo de personas no podían, bajo ningún punto de vista, perder ese dinero y que, por lo tanto, no estaban realmente dispuestas a asumir ese riesgo de inversión.
+* Joven Inversor plantea la diferencia entre alguien que no está dispuesto a perder la plata que invirtió y alguien que sí lo está, pero no quiere perderla.
+* Explica que una persona que no está dispuesta a perder su dinero es aquella cuyas condiciones de vida cambian drásticamente ante una pérdida.
+* Menciona ejemplos de estas consecuencias, como no poder hacer un viaje familiar programado o perder la totalidad de los ahorros.
+* Comenta que en sus 10 años de experiencia escuchó casos de gente que perdió dinero destinado a medicación importante para ellos o un familiar.
+* Califica estos casos como "catastróficos" y opina que esa gente no podía, bajo ningún punto de vista, perder ese dinero.
 
