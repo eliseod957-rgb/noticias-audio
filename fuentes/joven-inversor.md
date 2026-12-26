@@ -1,27 +1,30 @@
 # Joven Inversor: lo último que publicó
-Actualizado: 2026-12-25 05:27 (hora de Argentina)
+Actualizado: 2026-12-26 05:15 (hora de Argentina)
 Canal de YouTube: Joven Inversor (Agustín Natoli)
 
-## 🚨QUIEBRA “EFECTIVO SI”👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #inversiones #finanzas
-Publicado: 23/12 20:47 (video corto)
+## 🔥GRAN MOVIMIENTO TURÍSTICO en FINDE LARGO👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #economia
+Publicado: 25/12 13:55 (video corto)
 
 Lo que dice (resumen del video hecho por Gemini):
 ¡Claro! Acá tenés un resumen de lo que cuenta Joven Inversor en el video:
 
-* Compañía Financiera S.A., que es la dueña de "Efectivo Sí" y pertenece al Grupo Galeno, está en una situación crítica.
-* La empresa le informó a la Comisión Nacional de Valores (CNV) que tuvo pérdidas por más de 30.400.000.000 de pesos.
-* Además, reconoció que tiene un patrimonio neto negativo de 9.700.000.000 de pesos.
-* Admitió que actualmente no cumple con el capital mínimo que se exige para poder operar como agente de bolsa.
-* Por este motivo, la compañía va a suspender su actividad hasta que logre regularizar su situación, aunque todavía no hay una fecha definida para que esto pase.
+* En el último fin de semana largo viajaron 1.510.000 turistas y desembolsaron casi 400.000 millones de pesos en alojamiento, comida, transporte, recreación y compras.
+* Opina que el dato es muy bueno, pero que lo mejor es compararlo con el mismo período del año pasado para tener contexto.
+* La cantidad de viajeros creció un 9,6% interanual y el impacto económico subió casi un 20% en términos reales (exactamente un 19,3%).
+* El feriado del 8 de diciembre quedó entre los tres con mayor movimiento del año, junto con Carnaval y Semana Santa.
+* El balance anual de todos los fines de semana largos arrojó un total de 15,8 millones de turistas.
+* El impacto económico total del año fue de 4,1 billones de pesos (hace hincapié en que son "billones con B").
 
-## 🔥BENEFICIOS de PAGOS para el VERANO👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #economia #finanzas
-Publicado: 23/12 20:45 (video corto)
+## 🔥BAJA la MOROSIDAD en FAMILIAS👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #economia #deudas #familia
+Publicado: 25/12 09:54 (video corto)
 
 Lo que dice (resumen del video hecho por Gemini):
-¡Claro! Acá tenés el resumen de lo que cuenta Joven Inversor en el video:
+Acá tenés un resumen de lo que cuenta Joven Inversor en el video:
 
-* Cuenta DNI sumó pagos con QR para Brasil, Perú y Bolivia de cara a la temporada de verano.
-* Los consumos realizados se van a debitar de la caja de ahorro en dólares, tomando el valor del dólar oficial y sin cobrar comisiones.
-* En Brasil el sistema va a funcionar con PIX, en Perú con YAPE y Plin, y en Bolivia con el QR del Banco Central de ese país.
-* Agustín propone que, si hay muchos comentarios interesados, puede armar un video detallado sobre el tema, como el que hizo el año pasado sobre Brasil.
+* Informa que, por tercer mes consecutivo, bajó la morosidad en las familias.
+* Detalla que la cifra se ubicó en 11,7%, un número menor al 12,2% de septiembre, al 12,8% de agosto y al 12,9% de julio.
+* Aclara que estos datos surgen de estimaciones de Equifax.
+* Opina que el tema de la morosidad dejó de estar "de moda" porque viene en caída hace tres meses.
+* Si bien celebra la baja, opina que el 11,7% sigue siendo un nivel alto.
+* Plantea que habrá que seguir de cerca si la tendencia a la baja continúa en el futuro.
 
