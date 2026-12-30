@@ -1,29 +1,28 @@
 # Joven Inversor: lo último que publicó
-Actualizado: 2026-12-29 05:29 (hora de Argentina)
+Actualizado: 2026-12-30 05:28 (hora de Argentina)
 Canal de YouTube: Joven Inversor (Agustín Natoli)
 
-## 🔥HAY QUE ENTENDER que ESTAMOS COMPRANDO👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #economia #finanzas
-Publicado: 28/12 16:00 (video corto)
+## 🚨La IMPORTANCIA del COLCHÓN FINANCIERO👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #economia #finanzas
+Publicado: 29/12 21:39 (video corto)
 
 Lo que dice (resumen del video hecho por Gemini):
-¡Hola! Acá tenés un resumen de lo que dice el Joven Inversor en el video:
+¡Claro! Acá tenés un resumen de lo que dice Joven Inversor en el video:
 
-* Agustín Natoli cuenta que tiene acciones de **NVIDIA** hace muchísimos años y que, con la última corrección de precio, aprovechó para comprar más.
-* Explica que la empresa cambió su modelo de negocio: pasó de vender placas de video para "frikis y gamers" a vender infraestructura y poder de cómputo para **Inteligencia Artificial**.
-* Opina que NVIDIA tiene una ventaja competitiva "terrible" frente a sus competidores y que su valuación actual es "irrisoria".
-* Menciona como dato que la acción está cotizando a **9 veces beneficios futuros** y se prevé que la empresa genere **1 trillón de dólares** para el año 2029 o 2030.
-* Señala que la baja en el precio se debe a factores externos y no al negocio en sí, mencionando riesgos regulatorios con **China** y dudas sobre su CEO, **Jensen Huang**.
-* Recomienda, siguiendo la filosofía de **Warren Buffett**, invertir en negocios cuando los precios están bajos por cuestiones ajenas a la empresa, ya que el "core" del negocio de NVIDIA no cambió.
+* Explica el concepto de **"colchón financiero"**: es plata para imprevistos que tiene que estar disponible de forma inmediata y que no se puede correr el riesgo de perder.
+* Recomienda que, si sos una persona "empleable" (con título o que puede conseguir laburo rápido), el colchón sea de **3 a 4 meses de sueldo** o de tus gastos corrientes.
+* Opina que esta plata se puede tener en **dólares guardados en casa**, ya que el objetivo es la seguridad y no la inversión.
+* Aclara que para emprendedores o trabajadores informales es más complejo dar una recomendación única porque cada caso es muy particular.
+* Aconseja, como regla general, tener un respaldo de **2 o 3 meses de sueldo** para poder bancar los gastos si te quedás sin trabajo, si bajan las ventas o si surge un gasto extraordinario.
 
-## 🔥INSTRUMENTOS de INVERSIÓN para LIQUIDEZ RÁPIDA👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #economia
-Publicado: 28/12 13:00 (video corto)
+## 🔥¿NVIDIA PUEDE DISPARAR SU PRECIO?👆🏼CLICK ACÁ para ver el VIDEO COMPLETO #inversiones #mercado
+Publicado: 29/12 21:38 (video corto)
 
 Lo que dice (resumen del video hecho por Gemini):
 Acá tenés un resumen de lo que dice Joven Inversor en el video:
 
-* Aclara que la liquidez no es lo mismo que la renta fija (como los bonos), ya que esta última tiene volatilidad y riesgo, y no siempre podés disponer de la plata de un día para el otro para aprovechar una oportunidad.
-* Para su portafolio personal, cuenta que invierte su liquidez en la plataforma **Nexo**.
-* Utiliza **USDT** para hacer **staking**, lo que describe como un "plazo fijo cripto".
-* Menciona que este método le genera rendimientos todos los días y tiene la ventaja de que puede retirar el dinero cuando quiera.
-* Opina que es preferible a un bono porque, si bien los bonos se pueden vender, quizás tenés que hacerlo a un precio que no te conviene; en cambio, en Nexo son dólares que pagan una tasa de interés y podés salir en cualquier momento.
+* Opina que **Nvidia**, en un plazo de uno o dos años, tranquilamente puede llegar a valer el doble de su precio actual.
+* Cree que es posible ver la acción de la empresa en **250 USD, 270 USD** o incluso en los **300 USD**.
+* Comenta que su tesis de inversión es a largo plazo y que no tiene un tiempo determinado para salir de la posición.
+* Dice que simplemente va a esperar a que el activo se acomode a sus valuaciones promedio.
+* Según su visión, los precios siempre tienden al promedio, por lo que espera ver a Nvidia cotizando a **25 o 30 veces beneficios futuros**, que es lo que históricamente tuvo como media.
 
